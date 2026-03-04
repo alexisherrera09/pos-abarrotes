@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Punto de entrada principal de la aplicación POS Abarrotes
+ * @copyright Copyright (c) 2026 Ing. Alexis Salvador Herrera Garcia, DTM
+ * @license MIT
+ */
+
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
