@@ -46,6 +46,9 @@
           <p><strong>laura.m</strong> / laura123 → <span class="text-primary-600">Sucursal Norte</span></p>
         </div>
       </div>
+      <div class="mt-4 flex justify-center">
+        <VersionInfo />
+      </div>
     </div>
   </div>
 </template>
@@ -60,6 +63,7 @@ import AppCard from '@/components/ui/AppCard.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import AppButton from '@/components/ui/AppButton.vue'
+import VersionInfo from '@/components/VersionInfo.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()

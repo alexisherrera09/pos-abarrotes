@@ -9,7 +9,8 @@
       </button>
       <h1 class="text-lg font-semibold text-slate-800">{{ title }}</h1>
     </div>
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+      <VersionInfo />
       <div v-if="currentBranch" class="hidden md:flex items-center gap-2 text-sm text-slate-600">
         <MapPin class="w-4 h-4" />
         <span>{{ currentBranch.name }}</span>
@@ -34,6 +35,7 @@
 import { computed } from 'vue'
 import { Menu, MapPin, LogOut } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/useAuthStore'
+import VersionInfo from '@/components/VersionInfo.vue'
 
 defineProps<{
   title?: string
