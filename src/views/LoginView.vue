@@ -36,16 +36,17 @@
           <AppButton type="submit" variant="primary" class="w-full" :disabled="loading">
             {{ loading ? 'Iniciando sesión...' : 'ENTRAR' }}
           </AppButton>
+
+          <div class="mt-4 p-4 rounded-lg bg-slate-100 text-sm text-slate-800 border border-slate-200/90">
+            <p class="font-semibold mb-2 text-slate-900">Credenciales de prueba:</p>
+            <ul class="space-y-1 text-xs leading-relaxed text-slate-700">
+              <li>Admin: admin / admin123 → cualquier sucursal</li>
+              <li>Cajero: pedro.s / pedro123 → Sucursal Centro</li>
+              <li>Supervisor: laura.m / laura123 → Sucursal Norte</li>
+            </ul>
+          </div>
         </form>
       </AppCard>
-      <div class="mt-4 text-center text-sm text-slate-600">
-        <p class="font-medium mb-2">Credenciales de prueba:</p>
-        <div class="space-y-1 text-xs">
-          <p><strong>admin</strong> / admin123 → <span class="text-primary-600">Cualquier sucursal</span></p>
-          <p><strong>pedro.s</strong> / pedro123 → <span class="text-primary-600">Sucursal Centro</span></p>
-          <p><strong>laura.m</strong> / laura123 → <span class="text-primary-600">Sucursal Norte</span></p>
-        </div>
-      </div>
       <div class="mt-4 flex justify-center">
         <VersionInfo />
       </div>

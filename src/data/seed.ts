@@ -60,6 +60,27 @@ export const defaultSettings: AppSettings = {
   loyalty: { enabled: true, pointsPerAmount: 10, amountPerPoint: 1, pointValue: 0.10 }
 }
 
+/** Si faltan sucursales o usuarios (storage a medias), repone el demo para que el login funcione. */
+export function ensureLoginDemoData(): void {
+  const PREFIX = 'pos_'
+  const parseList = <T,>(suffix: string): T[] => {
+    try {
+      const raw = localStorage.getItem(PREFIX + suffix)
+      if (!raw) return []
+      const p = JSON.parse(raw)
+      return Array.isArray(p) ? p : []
+    } catch {
+      return []
+    }
+  }
+  if (parseList<Branch>('branches').length === 0) {
+    localStorage.setItem(PREFIX + 'branches', JSON.stringify(seedBranches))
+  }
+  if (parseList<User>('users').length === 0) {
+    localStorage.setItem(PREFIX + 'users', JSON.stringify(seedUsers))
+  }
+}
+
 // Función de inicialización
 export function initializeData() {
   const PREFIX = 'pos_'
@@ -74,7 +95,9 @@ export function initializeData() {
     localStorage.setItem(PREFIX + 'saleCounter', '0')
     localStorage.setItem(PREFIX + 'initialized', 'true')
     console.log('✅ Datos iniciales cargados')
+    ensureLoginDemoData()
     return true
   }
+  ensureLoginDemoData()
   return false
 }
